@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Fuel, EV &amp; Commute Cost Lab — Commute Fuel Cost, Gas vs Hybrid vs EV &amp; Road Trip Split Calculator</title>
+  <meta name="description" content="Calculate your commute fuel or EV charging cost by day, month and year, compare gasoline, hybrid and EV running costs with break-even years, and split road-trip fuel, tolls and charging costs between passengers. Works in your browser.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="commute cost calculator, fuel cost calculator, gas vs EV calculator, ev charging cost calculator, hybrid vs gas cost, break-even calculator, road trip fuel cost, fuel cost split, gas split, 유류비 계산기, 출퇴근 유류비, 전기차 충전비 계산기, 전기차 유류비 비교, 하이브리드 유류비, 본전 계산, 장거리 유류비, 유류비 N빵, 동승자 유류비, 1km당 유류비, 연비 계산">
+  <link rel="canonical" href="https://come0100-jpg.github.io/fuel-ev-commute-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fuel, EV &amp; Commute Cost Lab">
+  <meta property="og:title" content="Fuel, EV &amp; Commute Cost Lab — Commute Fuel Cost, Gas vs Hybrid vs EV &amp; Road Trip Split Calculator">
+  <meta property="og:description" content="Commute fuel and EV charging cost by day, month and year; gasoline vs hybrid vs EV comparison with break-even years; road-trip fuel and toll split between passengers; saved scenarios and printable report.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/fuel-ev-commute-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Crect x='13' y='17' width='23' height='33' rx='4' fill='%23fff'/%3E%3Crect x='17' y='21' width='15' height='9' rx='2' fill='%23115e59'/%3E%3Cpath d='M26 21l-5 8h4l-2 5 6-8h-4z' fill='%23fbbf24'/%3E%3Cpath d='M36 23l9-3 4 5v15l-4 5h-5' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='10' y='50' width='29' height='5' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fuel &amp; EV Cost Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20261226a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Fuel, EV & Commute Cost Lab — Commute Fuel Cost, Gas vs Hybrid vs EV & Road Trip Split Calculator",
+    "url": "https://come0100-jpg.github.io/fuel-ev-commute-lab/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Commute fuel and EV charging cost calculator: daily, weekly, monthly, yearly and 5-year totals with cost per km or mile",
+      "Gasoline vs hybrid vs EV comparison with annual and 5-year running costs, approximate CO₂, home/public charging blend and break-even years",
+      "Road trip fuel and charging cost calculator with refuel stops, tolls and parking extras, and per-person split with copyable share text",
+      "Saved scenarios in localStorage, copyable summary and one-page print/PDF report",
+      "English and Korean, KRW and USD, metric and imperial units, dark mode, installable offline web app (PWA)"
+    ],
+    "description": "Free calculator comparing commute and road-trip running costs for gasoline, diesel, LPG, hybrid and electric vehicles, including gas vs hybrid vs EV break-even and a per-person fuel split. All calculations run in your browser.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top" aria-label="Fuel, EV &amp; Commute Cost Lab">
+        <span class="brand-mark" aria-hidden="true">⛽</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Fuel, EV &amp; Commute Cost Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">Fuel · EV charging · Commute · Road trip</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">한국어</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label" data-i18n="themeDark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker" data-i18n="heroKicker">Commute &amp; fuel reference · Dec 2026</p>
+        <h1 class="hero-title" data-i18n="heroTitle">What does your commute really cost — gas, hybrid or EV?</h1>
+        <p class="hero-sub" data-i18n="heroSub">Work out your commute fuel or charging cost by day, month, year and 5 years, compare gasoline, hybrid and EV running costs with a break-even calculation, and split a road trip's fuel, tolls and charging bill between everyone in the car.</p>
+        <ul class="hero-chips">
+          <li data-i18n="heroChip1">Commute cost by day &amp; month</li>
+          <li data-i18n="heroChip2">Gas vs hybrid vs EV · break-even</li>
+          <li data-i18n="heroChip3">Road trip fuel split (N빵)</li>
+          <li data-i18n="heroChip4">Saved scenarios &amp; PDF report</li>
+        </ul>
+        <p class="hero-notice"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="heroNotice">Fuel prices, electricity rates, vehicle prices and CO₂ factors are editable reference defaults dated December 2026 — they are not live prices. Real costs vary with driving style, weather, traffic, charging mix and local tariffs.</span></p>
+      </div>
+    </section>
+
+    <nav class="tab-nav-wrap" aria-label="Calculator tabs">
+      <div class="container">
+        <div class="tab-nav" role="tablist" aria-label="Choose a calculator">
+          <button class="tab-btn active" type="button" role="tab" id="tab-btn-commute" aria-controls="panel-commute" aria-selected="true" data-tab="commute">
+            <span class="tab-no">01</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabCommute">Commute cost</span><span class="tab-sub" data-i18n="tabCommuteSub">Gas · diesel · LPG · hybrid · EV</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1" data-tab="compare">
+            <span class="tab-no">02</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabCompare">Gas vs hybrid vs EV</span><span class="tab-sub" data-i18n="tabCompareSub">Annual · 5-year · break-even</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-trip" aria-controls="panel-trip" aria-selected="false" tabindex="-1" data-tab="trip">
+            <span class="tab-no">03</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabTrip">Road trip &amp; split</span><span class="tab-sub" data-i18n="tabTripSub">Stops · tolls · per person</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-report" aria-controls="panel-report" aria-selected="false" tabindex="-1" data-tab="report">
+            <span class="tab-no">04</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabReport">Saved report</span><span class="tab-sub" data-i18n="tabReportSub">Save · copy · print</span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Shared settings strip -->
+    <div class="settings-wrap">
+      <div class="container settings-bar">
+        <div class="setting-group">
+          <span class="setting-label" data-i18n="setUnits">Units</span>
+          <div class="seg seg-sm">
+            <label><input type="radio" name="unit" id="unit-metric" value="metric"><span data-i18n="unitMetric">Metric (km · L)</span></label>
+            <label><input type="radio" name="unit" id="unit-imperial" value="imperial"><span data-i18n="unitImperial">Imperial (mi · gal)</span></label>
+          </div>
+        </div>
+        <div class="setting-group">
+          <span class="setting-label" data-i18n="setCurrency">Currency</span>
+          <div class="seg seg-sm">
+            <label><input type="radio" name="cur" id="cur-krw" value="krw"><span>KRW ₩</span></label>
+            <label><input type="radio" name="cur" id="cur-usd" value="usd"><span>USD $</span></label>
+          </div>
+        </div>
+        <label class="setting-group setting-fx" for="fx-rate">
+          <span class="setting-label" data-i18n="setFx">Exchange rate 1 USD =</span>
+          <span class="fx-input-wrap"><input type="number" id="fx-rate" min="1" step="10" inputmode="numeric" value="1450"><span class="unit-tag">KRW</span></span>
+        </label>
+        <button class="btn btn-reset" type="button" id="reset-defaults" data-i18n="resetDefaults">Reset reference defaults</button>
+      </div>
+    </div>
+
+    <!-- ===================== 01 COMMUTE ===================== -->
+    <section class="tab-panel active" id="panel-commute" data-panel="commute" role="tabpanel" aria-labelledby="tab-btn-commute">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="cmTitle">Commute cost calculator — fuel or charging</h2>
+          <p class="panel-lead" data-i18n="cmLead">Enter your one-way or round-trip distance, workdays and a vehicle type. You get daily, weekly, monthly, yearly and 5-year running costs, cost per km or mile, energy use and an approximate CO₂ figure.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="cmInputTitle">Your commute</span></h3>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="cmTripMode">Distance entry</legend>
+              <div class="seg">
+                <label><input type="radio" name="cm-mode" value="oneway" checked><span data-i18n="cmModeOneway">One-way (I drive back too)</span></label>
+                <label><input type="radio" name="cm-mode" value="roundtrip"><span data-i18n="cmModeRoundtrip">Round-trip total per day</span></label>
+              </div>
+            </fieldset>
+            <div class="field-row">
+              <label class="field" for="cm-dist">
+                <span class="field-label"><span data-i18n="cmDist">Distance</span> <span class="unit-tag" id="cm-dist-unit">km</span></span>
+                <input type="number" id="cm-dist" min="0" step="0.1" inputmode="decimal" value="25">
+              </label>
+              <label class="field" for="cm-days">
+                <span class="field-label" data-i18n="cmDays">Workdays per week</span>
+                <input type="number" id="cm-days" min="1" max="7" step="1" inputmode="numeric" value="5">
+              </label>
+            </div>
+            <p class="field-hint" data-i18n="cmDaysHint">Annual driving days = workdays per week × 52 weeks.</p>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="cmVehicle">Vehicle type</legend>
+              <div class="seg">
+                <label><input type="radio" name="cm-vehicle" value="gasoline" checked><span data-i18n="vehGasoline">Gasoline</span></label>
+                <label><input type="radio" name="cm-vehicle" value="diesel"><span data-i18n="vehDiesel">Diesel</span></label>
+                <label><input type="radio" name="cm-vehicle" value="lpg"><span data-i18n="vehLpg">LPG</span></label>
+                <label><input type="radio" name="cm-vehicle" value="hybrid"><span data-i18n="vehHybrid">Hybrid</span></label>
+                <label><input type="radio" name="cm-vehicle" value="ev"><span data-i18n="vehEv">EV</span></label>
+              </div>
+            </fieldset>
+            <div class="field-row">
+              <label class="field" for="cm-eff">
+                <span class="field-label" data-i18n="cmEff">Efficiency</span>
+                <input type="number" id="cm-eff" min="0" step="0.1" inputmode="decimal" value="12">
+              </label>
+              <label class="field" for="cm-eff-unit">
+                <span class="field-label" data-i18n="cmEffUnit">Efficiency unit</span>
+                <select id="cm-eff-unit"></select>
+              </label>
+            </div>
+            <div id="cm-fuel-fields">
+              <label class="field" for="cm-price">
+                <span class="field-label"><span data-i18n="cmFuelPrice">Fuel price</span> <span class="unit-tag" id="cm-price-unit">₩/L</span></span>
+                <input type="number" id="cm-price" min="0" step="1" inputmode="decimal" value="1680">
+              </label>
+            </div>
+            <div id="cm-ev-fields" hidden>
+              <div class="subblock">
+                <p class="subblock-title" data-i18n="cmEvTitle">Charging rates</p>
+                <div class="field-row">
+                  <label class="field" for="cm-home">
+                    <span class="field-label"><span data-i18n="cmEvHome">Home charging rate</span> <span class="unit-tag" id="cm-home-unit">₩/kWh</span></span>
+                    <input type="number" id="cm-home" min="0" step="10" inputmode="decimal" value="280">
+                  </label>
+                  <label class="field" for="cm-pub">
+                    <span class="field-label"><span data-i18n="cmEvPublic">Public fast-charging rate</span> <span class="unit-tag" id="cm-pub-unit">₩/kWh</span></span>
+                    <input type="number" id="cm-pub" min="0" step="10" inputmode="decimal" value="420">
+                  </label>
+                </div>
+                <label class="field" for="cm-share">
+                  <span class="field-label"><span data-i18n="cmEvShare">Share of charging done at home</span> · <strong id="cm-share-val">80%</strong></span>
+                  <input type="range" id="cm-share" class="range" min="0" max="100" step="5" value="80">
+                </label>
+                <p class="field-hint"><span data-i18n="cmEvEffective">Effective charging rate</span>: <strong id="cm-ev-rate">—</strong></p>
+              </div>
+            </div>
+            <label class="field" for="cm-extra">
+              <span class="field-label" data-i18n="cmExtra">Tolls &amp; parking per commute day (optional)</span>
+              <input type="number" id="cm-extra" min="0" step="100" inputmode="decimal" value="0">
+            </label>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" id="cm-example" data-i18n="cmExample">Load example</button>
+            </div>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="cmResultTitle">Monthly commute cost</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="cmTotalLabel">Total per month — fuel or charging + tolls &amp; parking</span>
+              <strong class="result-total-value" id="cm-out-monthly">—</strong>
+              <span class="result-status" id="cm-out-status"></span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="cmMetricDaily">Per day</span><strong class="metric-value" id="cm-out-daily">—</strong><span class="metric-sub" id="cm-out-daily-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="cmMetricWeekly">Per week</span><strong class="metric-value" id="cm-out-weekly">—</strong><span class="metric-sub" id="cm-out-weekly-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="cmMetricYearly">Per year</span><strong class="metric-value" id="cm-out-yearly">—</strong><span class="metric-sub" id="cm-out-yearly-sub"></span></div>
+              <div class="metric"><span class="metric-label" data-i18n="cmMetric5yr">5-year total</span><strong class="metric-value" id="cm-out-5yr">—</strong><span class="metric-sub" data-i18n="cmFiveSub">today's prices</span></div>
+              <div class="metric"><span class="metric-label" id="cm-perkm-label">Cost per km</span><strong class="metric-value" id="cm-out-perkm">—</strong><span class="metric-sub" id="cm-out-perkm-sub"></span></div>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="cmHlFuel">Fuel / charging per month</span><span class="highlight-value" id="cm-hl-fuel">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="cmHlExtra">Tolls &amp; parking per month</span><span class="highlight-value" id="cm-hl-extra">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="cmHlEnergy">Energy per month</span><span class="highlight-value" id="cm-hl-energy">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="cmHlCo2">CO₂ per year (approx.)</span><span class="highlight-value" id="cm-hl-co2">—</span></div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="cm-copy" data-i18n="copySummary">Copy summary</button>
+              <button class="btn" type="button" id="cm-to-compare" data-i18n="cmToCompare">Compare gas vs hybrid vs EV →</button>
+            </div>
+            <p class="result-note" data-i18n="cmNote">Uses the prices you enter today, with no inflation, maintenance or depreciation. CO₂ is approximate: gasoline 2.31, diesel 2.68, LPG 1.51 kg per litre; electricity 0.45 kg per kWh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 COMPARE ===================== -->
+    <section class="tab-panel" id="panel-compare" data-panel="compare" role="tabpanel" aria-labelledby="tab-btn-compare">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="cpTitle">Gasoline vs hybrid vs EV — annual cost &amp; break-even</h2>
+          <p class="panel-lead" data-i18n="cpLead">Compare three cars over the same annual distance. Enter each car's efficiency, fuel or charging price and (optionally) purchase price to see yearly and 5-year running costs, approximate CO₂, and how many years it takes for a more expensive car to pay back its price premium.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="cpInputTitle">Distance, efficiency &amp; prices</span></h3>
+          <div class="field-row field-row-end">
+            <label class="field" for="cp-dist">
+              <span class="field-label"><span data-i18n="cpDist">Annual driving distance</span> <span class="unit-tag" id="cp-dist-unit">km</span></span>
+              <input type="number" id="cp-dist" min="0" step="100" inputmode="numeric" value="15000">
+            </label>
+            <div class="field">
+              <button class="btn btn-link btn-block" type="button" id="cp-from-commute" data-i18n="cpUseCommute">Use my commute distance</button>
+            </div>
+          </div>
+          <div class="veh-grid">
+            <div class="veh-input" id="cp-in-gas">
+              <h4 class="veh-input-title"><span class="veh-dot dot-gas" aria-hidden="true"></span><span data-i18n="vehGasoline">Gasoline</span></h4>
+              <label class="field" for="cp-gas-eff">
+                <span class="field-label"><span data-i18n="cmEff">Efficiency</span> <span class="unit-tag" id="cp-gas-eff-unit">km/L</span></span>
+                <input type="number" id="cp-gas-eff" min="0" step="0.1" inputmode="decimal" value="12">
+              </label>
+              <label class="field" for="cp-gas-price">
+                <span class="field-label"><span data-i18n="cpFuelPrice">Fuel price</span> <span class="unit-tag" id="cp-gas-price-unit">₩/L</span></span>
+                <input type="number" id="cp-gas-price" min="0" step="1" inputmode="decimal" value="1680">
+              </label>
+              <label class="field" for="cp-gas-veh">
+                <span class="field-label" data-i18n="cpVehPrice">Purchase price (optional)</span>
+                <input type="number" id="cp-gas-veh" min="0" step="100000" inputmode="numeric" value="30000000">
+              </label>
+            </div>
+            <div class="veh-input" id="cp-in-hyb">
+              <h4 class="veh-input-title"><span class="veh-dot dot-hyb" aria-hidden="true"></span><span data-i18n="vehHybrid">Hybrid</span></h4>
+              <label class="field" for="cp-hyb-eff">
+                <span class="field-label"><span data-i18n="cmEff">Efficiency</span> <span class="unit-tag" id="cp-hyb-eff-unit">km/L</span></span>
+                <input type="number" id="cp-hyb-eff" min="0" step="0.1" inputmode="decimal" value="20">
+              </label>
+              <label class="field" for="cp-hyb-price">
+                <span class="field-label"><span data-i18n="cpFuelPrice">Fuel price</span> <span class="unit-tag" id="cp-hyb-price-unit">₩/L</span></span>
+                <input type="number" id="cp-hyb-price" min="0" step="1" inputmode="decimal" value="1680">
+              </label>
+              <label class="field" for="cp-hyb-veh">
+                <span class="field-label" data-i18n="cpVehPrice">Purchase price (optional)</span>
+                <input type="number" id="cp-hyb-veh" min="0" step="100000" inputmode="numeric" value="33500000">
+              </label>
+            </div>
+            <div class="veh-input" id="cp-in-ev">
+              <h4 class="veh-input-title"><span class="veh-dot dot-ev" aria-hidden="true"></span><span data-i18n="vehEv">EV</span></h4>
+              <label class="field" for="cp-ev-eff">
+                <span class="field-label"><span data-i18n="cmEff">Efficiency</span> <span class="unit-tag" id="cp-ev-eff-unit">km/kWh</span></span>
+                <input type="number" id="cp-ev-eff" min="0" step="0.1" inputmode="decimal" value="5.5">
+              </label>
+              <div class="field-row">
+                <label class="field" for="cp-ev-home">
+                  <span class="field-label"><span data-i18n="cmEvHome">Home charging rate</span> <span class="unit-tag" id="cp-ev-home-unit">₩/kWh</span></span>
+                  <input type="number" id="cp-ev-home" min="0" step="10" inputmode="decimal" value="280">
+                </label>
+                <label class="field" for="cp-ev-pub">
+                  <span class="field-label"><span data-i18n="cmEvPublic">Public fast-charging rate</span> <span class="unit-tag" id="cp-ev-pub-unit">₩/kWh</span></span>
+                  <input type="number" id="cp-ev-pub" min="0" step="10" inputmode="decimal" value="420">
+                </label>
+              </div>
+              <label class="field" for="cp-ev-share">
+                <span class="field-label"><span data-i18n="cmEvShare">Share of charging done at home</span> · <strong id="cp-ev-share-val">80%</strong></span>
+                <input type="range" id="cp-ev-share" class="range" min="0" max="100" step="5" value="80">
+              </label>
+              <label class="field" for="cp-ev-veh">
+                <span class="field-label" data-i18n="cpVehPrice">Purchase price (optional)</span>
+                <input type="number" id="cp-ev-veh" min="0" step="100000" inputmode="numeric" value="44000000">
+              </label>
+            </div>
+          </div>
+          <p class="field-hint" data-i18n="cpVehHint">Purchase prices are optional and editable example prices for a similar new car; leave a field empty to skip the break-even and 5-year total for that car.</p>
+        </div>
+
+        <div class="compare-cards" aria-live="polite">
+          <article class="veh-card" id="cp-res-gas">
+            <div class="veh-head">
+              <span class="veh-badge veh-badge-gas" data-i18n="vehGasoline">Gasoline</span>
+              <span class="veh-best-badge" id="cp-gas-best" hidden data-i18n="cpBestBadge">Cheapest to run</span>
+            </div>
+            <p class="veh-annual-label" data-i18n="cpAnnualLabel">Annual energy cost</p>
+            <p class="veh-annual-value" id="cp-gas-annual">—</p>
+            <div class="veh-bar"><span class="veh-bar-fill veh-bar-gas" id="cp-gas-bar" style="width:0%"></span></div>
+            <dl class="veh-stats">
+              <div><dt data-i18n="cp5yr">5-year energy cost</dt><dd id="cp-gas-5yr">—</dd></div>
+              <div><dt id="cp-gas-perkm-label">Per km</dt><dd id="cp-gas-perkm">—</dd></div>
+              <div><dt data-i18n="cpCo2">CO₂ per year (est.)</dt><dd id="cp-gas-co2">—</dd></div>
+              <div><dt data-i18n="cpEnergy">Energy per year</dt><dd id="cp-gas-energy">—</dd></div>
+              <div><dt data-i18n="cpTotal5">5-year total incl. purchase</dt><dd id="cp-gas-total5">—</dd></div>
+              <div><dt data-i18n="cpPayback">Break-even vs gasoline</dt><dd id="cp-gas-payback">—</dd></div>
+            </dl>
+          </article>
+          <article class="veh-card" id="cp-res-hyb">
+            <div class="veh-head">
+              <span class="veh-badge veh-badge-hyb" data-i18n="vehHybrid">Hybrid</span>
+              <span class="veh-best-badge" id="cp-hyb-best" hidden data-i18n="cpBestBadge">Cheapest to run</span>
+            </div>
+            <p class="veh-annual-label" data-i18n="cpAnnualLabel">Annual energy cost</p>
+            <p class="veh-annual-value" id="cp-hyb-annual">—</p>
+            <div class="veh-bar"><span class="veh-bar-fill veh-bar-hyb" id="cp-hyb-bar" style="width:0%"></span></div>
+            <dl class="veh-stats">
+              <div><dt data-i18n="cp5yr">5-year energy cost</dt><dd id="cp-hyb-5yr">—</dd></div>
+              <div><dt id="cp-hyb-perkm-label">Per km</dt><dd id="cp-hyb-perkm">—</dd></div>
+              <div><dt data-i18n="cpCo2">CO₂ per year (est.)</dt><dd id="cp-hyb-co2">—</dd></div>
+              <div><dt data-i18n="cpEnergy">Energy per year</dt><dd id="cp-hyb-energy">—</dd></div>
+              <div><dt data-i18n="cpTotal5">5-year total incl. purchase</dt><dd id="cp-hyb-total5">—</dd></div>
+              <div><dt data-i18n="cpPayback">Break-even vs gasoline</dt><dd id="cp-hyb-payback">—</dd></div>
+            </dl>
+          </article>
+          <article class="veh-card" id="cp-res-ev">
+            <div class="veh-head">
+              <span class="veh-badge veh-badge-ev" data-i18n="vehEv">EV</span>
+              <span class="veh-best-badge" id="cp-ev-best" hidden data-i18n="cpBestBadge">Cheapest to run</span>
+            </div>
+            <p class="veh-annual-label" data-i18n="cpAnnualLabel">Annual energy cost</p>
+            <p class="veh-annual-value" id="cp-ev-annual">—</p>
+            <div class="veh-bar"><span class="veh-bar-fill veh-bar-ev" id="cp-ev-bar" style="width:0%"></span></div>
+            <dl class="veh-stats">
+              <div><dt data-i18n="cp5yr">5-year energy cost</dt><dd id="cp-ev-5yr">—</dd></div>
+              <div><dt id="cp-ev-perkm-label">Per km</dt><dd id="cp-ev-perkm">—</dd></div>
+              <div><dt data-i18n="cpCo2">CO₂ per year (est.)</dt><dd id="cp-ev-co2">—</dd></div>
+              <div><dt data-i18n="cpEnergy">Energy per year</dt><dd id="cp-ev-energy">—</dd></div>
+              <div><dt data-i18n="cpTotal5">5-year total incl. purchase</dt><dd id="cp-ev-total5">—</dd></div>
+              <div><dt data-i18n="cpPayback">Break-even vs gasoline</dt><dd id="cp-ev-payback">—</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="card result-card compare-summary">
+          <div class="result-head">
+            <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+            <h3 class="result-title" data-i18n="cpSummaryTitle">Break-even &amp; 5-year summary</h3>
+          </div>
+          <p class="highlight-lead" id="cp-hl-best">—</p>
+          <div class="highlight-box">
+            <div class="highlight-row"><span class="highlight-label" data-i18n="cpHlEvPayback">EV break-even</span><span class="highlight-value" id="cp-hl-ev-payback">—</span></div>
+            <div class="highlight-row"><span class="highlight-label" data-i18n="cpHlHybPayback">Hybrid break-even</span><span class="highlight-value" id="cp-hl-hyb-payback">—</span></div>
+            <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="cpHlFive">5-year total incl. purchase</span><span class="highlight-value" id="cp-hl-five">—</span></div>
+            <p class="highlight-sub" id="cp-hl-five-sub"></p>
+          </div>
+          <p class="highlight-sub" id="cp-ev-rate-note"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" type="button" id="cp-copy" data-i18n="copySummary">Copy summary</button>
+          </div>
+          <p class="result-note" data-i18n="cpNote">CO₂ is an approximate tailpipe or energy estimate: gasoline 2.31, diesel 2.68, LPG 1.51 kg per litre, grid electricity 0.45 kg per kWh. Running costs use today's entered prices and leave out maintenance, insurance, depreciation, inflation and resale value.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 TRIP ===================== -->
+    <section class="tab-panel" id="panel-trip" data-panel="trip" role="tabpanel" aria-labelledby="tab-btn-trip">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="trTitle">Road trip fuel, charging &amp; split bill</h2>
+          <p class="panel-lead" data-i18n="trLead">Enter the trip distance, your car and how many people are riding along. You get the total fuel or charging cost, how many refuels or charging stops to plan, tolls and parking, and each person's share with a copyable summary for the group chat.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="trInputTitle">Trip details</span></h3>
+            <div class="field-row">
+              <label class="field" for="tr-dist">
+                <span class="field-label"><span data-i18n="trDist">Trip distance (one-way)</span> <span class="unit-tag" id="tr-dist-unit">km</span></span>
+                <input type="number" id="tr-dist" min="0" step="1" inputmode="decimal" value="300">
+              </label>
+              <label class="field" for="tr-passengers">
+                <span class="field-label" data-i18n="trPassengers">People sharing (incl. driver)</span>
+                <input type="number" id="tr-passengers" min="1" max="20" step="1" inputmode="numeric" value="2">
+              </label>
+            </div>
+            <label class="check-row" for="tr-roundtrip">
+              <input type="checkbox" id="tr-roundtrip" checked>
+              <span data-i18n="trRoundTrip">Round trip — count the return journey too (×2)</span>
+            </label>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="cmVehicle">Vehicle type</legend>
+              <div class="seg">
+                <label><input type="radio" name="tr-vehicle" value="gasoline" checked><span data-i18n="vehGasoline">Gasoline</span></label>
+                <label><input type="radio" name="tr-vehicle" value="diesel"><span data-i18n="vehDiesel">Diesel</span></label>
+                <label><input type="radio" name="tr-vehicle" value="lpg"><span data-i18n="vehLpg">LPG</span></label>
+                <label><input type="radio" name="tr-vehicle" value="hybrid"><span data-i18n="vehHybrid">Hybrid</span></label>
+                <label><input type="radio" name="tr-vehicle" value="ev"><span data-i18n="vehEv">EV</span></label>
+              </div>
+            </fieldset>
+            <div class="field-row">
+              <label class="field" for="tr-eff">
+                <span class="field-label" data-i18n="cmEff">Efficiency</span>
+                <input type="number" id="tr-eff" min="0" step="0.1" inputmode="decimal" value="12">
+              </label>
+              <label class="field" for="tr-eff-unit">
+                <span class="field-label" data-i18n="cmEffUnit">Efficiency unit</span>
+                <select id="tr-eff-unit"></select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field" for="tr-price">
+                <span class="field-label"><span data-i18n="trPrice">Fuel price / charging rate</span> <span class="unit-tag" id="tr-price-unit">₩/L</span></span>
+                <input type="number" id="tr-price" min="0" step="1" inputmode="decimal" value="1680">
+              </label>
+              <label class="field" for="tr-range">
+                <span class="field-label"><span data-i18n="trRange">Range per tank / charge</span> <span class="unit-tag" id="tr-range-unit">km</span></span>
+                <input type="number" id="tr-range" min="1" step="10" inputmode="decimal" value="700">
+              </label>
+            </div>
+            <label class="field" for="tr-extras">
+              <span class="field-label" data-i18n="trExtras">Tolls &amp; parking for the whole trip (optional)</span>
+              <input type="number" id="tr-extras" min="0" step="100" inputmode="decimal" value="0">
+            </label>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" id="tr-example" data-i18n="trExample">Load example</button>
+            </div>
+            <p class="field-hint" data-i18n="trPriceHint">For an EV, the charging rate defaults to the public fast-charging rate — the field is editable, so lower it for a home-charged start or free destination charging.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="trResultTitle">Total trip cost</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="trTotalLabel">Fuel or charging + tolls &amp; parking</span>
+              <strong class="result-total-value" id="tr-out-total">—</strong>
+              <span class="result-status" id="tr-out-status"></span>
+            </div>
+            <div class="highlight-box">
+              <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="trHlPerPerson">Per person</span><span class="highlight-value" id="tr-hl-perperson">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="trHlFuelPP">Fuel / charging per person</span><span class="highlight-value" id="tr-hl-fuelpp">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="trHlFuel">Fuel / charging cost</span><span class="highlight-value" id="tr-hl-fuel">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="trHlExtras">Tolls &amp; parking</span><span class="highlight-value" id="tr-hl-extras">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="trHlEnergy">Energy needed</span><span class="highlight-value" id="tr-hl-energy">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="trHlStops">Refuels / charging stops</span><span class="highlight-value" id="tr-hl-stops">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" id="tr-perkm-label">Cost per km</span><span class="highlight-value" id="tr-hl-perkm">—</span></div>
+            </div>
+            <h4 class="share-title" data-i18n="trShareTitle">Shareable split summary</h4>
+            <pre class="plan-box" id="tr-summary"></pre>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="tr-copy" data-i18n="trCopyBtn">Copy share text</button>
+            </div>
+            <p class="result-note" data-i18n="trNote">Assumes a full tank or battery at departure and no charging time on the way. Actual consumption rises with speed, hills, heating or air-conditioning and load.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 REPORT ===================== -->
+    <section class="tab-panel" id="panel-report" data-panel="report" role="tabpanel" aria-labelledby="tab-btn-report">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="rpTitle">Saved scenarios &amp; summary report</h2>
+          <p class="panel-lead" data-i18n="rpLead">Save the current Commute, Compare and Trip settings as named scenarios, reload or delete them later, copy the combined summary as text, or print a one-page report / save it as PDF.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="rpSaveTitle">Save this scenario</span></h3>
+            <label class="field" for="rp-name">
+              <span class="field-label" data-i18n="rpName">Scenario name</span>
+              <input type="text" id="rp-name" maxlength="60" autocomplete="off" data-i18n-ph="rpNamePh" placeholder="e.g. Seoul commute — EV">
+            </label>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="rp-save" data-i18n="rpSaveBtn">Save current scenario</button>
+              <button class="btn" type="button" id="rp-example" data-i18n="rpExample">Add example scenarios</button>
+            </div>
+            <p class="field-hint" data-i18n="rpSaveHint">Stores the inputs of the Commute, Compare and Trip tabs plus your unit and currency settings in this browser only (localStorage). No account, and nothing is sent anywhere.</p>
+            <h3 class="card-title list-title"><span class="step-dot">2</span><span data-i18n="rpListTitle">Saved scenarios</span> <span class="count-pill" id="rp-count">0</span></h3>
+            <div id="rp-list"></div>
+            <p class="item-empty" id="rp-empty" hidden data-i18n="rpEmpty">No saved scenarios yet. Set up a commute or comparison and press “Save current scenario”.</p>
+          </div>
+
+          <div class="card result-card">
+            <div class="summary-head">
+              <h3 class="card-title" data-i18n="rpReportTitle">Summary report</h3>
+              <p class="summary-date" id="rp-date"></p>
+            </div>
+            <pre class="plan-box" id="rp-summary-text"></pre>
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="rp-copy" data-i18n="rpCopy">Copy summary</button>
+              <button class="btn" type="button" id="rp-print" data-i18n="rpPrint">Print / Save as PDF</button>
+            </div>
+            <p class="summary-disclaimer" data-i18n="rpDisclaimer">This report is a cost estimate based on the prices you entered. Fuel prices, electricity rates, CO₂ factors and vehicle prices are reference values that change — check official or live sources before making a decision.</p>
+            <div class="gumroad-card">
+              <div class="gumroad-card-text">
+                <p class="gumroad-card-kicker" data-i18n="grKicker">DIGITAL DOWNLOAD</p>
+                <p class="gumroad-card-title" data-i18n="grTitle">2027 Minimalist Budget &amp; Expense Tracker Kit</p>
+                <p class="gumroad-card-desc" data-i18n="grDesc">Track fuel, charging and everyday spending in one printable and editable budget kit.</p>
+              </div>
+              <div class="gumroad-card-actions">
+                <a class="btn btn-link" href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit"><span data-i18n="grCta">View on Gumroad ↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="faqTitle">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq1Q">How is the commute cost calculated?</summary>
+            <p data-i18n="faq1A">Per day, distance is doubled when you enter a one-way distance (you drive there and back), then divided by your efficiency to get litres (or kWh for an EV), and multiplied by the fuel price (or the blended home/public charging rate). Multiply by workdays per week for the weekly figure, by 52 weeks for the year, and divide the year by 12 for the month. Tolls and parking are added per commute day. The 5-year figure is simply the yearly total × 5 at today's prices, without inflation, maintenance, insurance or depreciation.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">What do the efficiency units mean — km/L, L/100km, mpg, km/kWh?</summary>
+            <p data-i18n="faq2A">km/L is distance per litre (higher is better). L/100km is litres needed for 100 km (lower is better) and is converted as 100 ÷ value. mpg is US miles per gallon, where 1 km/L = 2.35214583 mpg. For electric cars, km/kWh or mi/kWh is distance per kilowatt-hour charged, and kWh/100km is energy per 100 km. All of them are converted to the same internal unit before calculating, so switching the unit toggle keeps your result the same.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">Where do the fuel prices, charging rates and vehicle prices come from?</summary>
+            <p data-i18n="faq3A">They are editable reference defaults dated December 2026 (for example gasoline ₩1,680/L and EV home charging ₩280/kWh in Korea, or gasoline about $3.20/gal and home charging $0.17/kWh in the US), kept with the calculator so you can see a result immediately. They are not live prices and no oil-price feed is connected — enter today's prices from your local station, electricity bill or charging app for an accurate figure. Vehicle purchase prices are illustrative new-car prices for a similar class of car.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq4Q">How does the break-even calculation work?</summary>
+            <p data-i18n="faq4A">Break-even years = (purchase price of the hybrid or EV − gasoline purchase price) ÷ (gasoline annual energy cost − that car's annual energy cost). For example, if an EV costs ₩14,000,000 more to buy and saves ₩700,000 a year in fuel, it takes 20 years of fuel savings to pay back the difference. If the car's running cost is not lower than gasoline, the calculator says it never pays back on fuel alone. If it costs no more to buy and less to run, it is cheaper from day one. Maintenance, insurance, resale value and incentives are not included.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq5Q">How are CO₂ estimates, stops and the road-trip split worked out?</summary>
+            <p data-i18n="faq5A">CO₂ is an approximate estimate: gasoline 2.31 kg, diesel 2.68 kg and LPG 1.51 kg per litre burned, and 0.45 kg per kWh of grid electricity for an EV (your grid's real factor varies). On the Trip tab, refuels or charging stops = whole trips you can complete on one tank, minus one: ceil(total distance ÷ range) − 1, assuming a full tank or battery at departure. The total cost is fuel or charging + tolls and parking, split evenly by the number of people, so per person = total ÷ people.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq6Q">Is my data saved anywhere?</summary>
+            <p data-i18n="faq6A">No. All calculations run inside your browser, and your inputs, settings and saved scenarios stay only in this device's localStorage — you can delete them in the Saved report tab or by clearing site data. Only anonymous page views and button-click statistics are collected by Google Analytics (G-DNGVSZ3SN9); the distances, prices and scenario names you enter are never sent.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEAR_PLACEHOLDER -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Fuel, EV &amp; Commute Cost Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Fuel, EV &amp; Commute Cost Lab — a free calculator by Everyday Smart Living</span></p>
+        <p class="footer-text footer-text-blog">
+          <a href="https://blog.naver.com/come0100" target="_blank" rel="noopener">네이버 블로그</a> ·
+          <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>
+        </p>
+        <p class="footer-text">
+          <a href="./privacy.html" data-i18n="legalPrivacy">Privacy Policy</a> ·
+          <a href="./terms.html" data-i18n="legalTerms">Terms of Use</a> ·
+          <a href="./contact.html" data-i18n="legalContact">Contact</a>
+        </p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, budget trackers, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit">2027 Minimalist Budget &amp; Expense Tracker Kit</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/race-pace-band-training-log" target="_blank" rel="noopener" data-gumroad="race-pace-band-training-log">Race Pace Band &amp; Training Log (PDF)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-trip-cost-planner/" target="_blank" rel="noopener">Global Trip Cost &amp; Spot Planner</a></li>
+          <li><a href="https://come0100-jpg.github.io/kr-benefit-calculator/" target="_blank" rel="noopener">KR Benefit &amp; Allowance Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener">Pay &amp; Loan Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/calorie-fasting-lab/" target="_blank" rel="noopener">Daily Calorie, Fasting &amp; Hydration Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/subscription-audit-lab/" target="_blank" rel="noopener">Subscription &amp; Recurring Cost Audit Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/timezone-business-day-lab/" target="_blank" rel="noopener">Global Timezone &amp; Business Day Lab</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">All calculations run inside your browser and the values you enter are never sent anywhere. Store links go to Gumroad and product links may be AliExpress affiliate links; your inputs are not shared with them. Only anonymous page-view and interaction statistics are collected by Google Analytics (G-DNGVSZ3SN9). Cost and CO₂ results are general estimates, not advice.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Know your cost per km — then compare and split.</p>
+    </div>
+  </footer>
+
+  <div id="print-summary" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:1rem;">Fuel, EV &amp; Commute Cost Lab needs JavaScript to calculate. Nothing you enter is sent anywhere.</p>
+  </noscript>
+
+  <script src="app.js?v=20261226a"></script>
+</body>
+</html>

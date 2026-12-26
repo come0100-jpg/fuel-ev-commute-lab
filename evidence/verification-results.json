@@ -1,0 +1,687 @@
+{
+  "generated": "2026-12-26",
+  "total_checks": 113,
+  "passed": 113,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "check": "km→mi 1.609344",
+      "got": 1.609344,
+      "expected": 1.609344,
+      "pass": true
+    },
+    {
+      "check": "mi→km 100",
+      "got": 160.9344,
+      "expected": 160.9344,
+      "pass": true
+    },
+    {
+      "check": "L→gal 3.785411784",
+      "got": 3.785411784,
+      "expected": 3.785411784,
+      "pass": true
+    },
+    {
+      "check": "10 km/L → mpg",
+      "got": 23.5214583,
+      "expected": 23.5214583,
+      "pass": true
+    },
+    {
+      "check": "30 mpg → km/L",
+      "got": 12.754311240982878,
+      "expected": 12.754309,
+      "pass": true
+    },
+    {
+      "check": "L/100km 5 → km/L",
+      "got": 20.0,
+      "expected": 20.0,
+      "pass": true
+    },
+    {
+      "check": "km/L 12.5 → L/100km",
+      "got": 8.0,
+      "expected": 8.0,
+      "pass": true
+    },
+    {
+      "check": "5.5 km/kWh → mi/kWh",
+      "got": 3.4175415573053365,
+      "expected": 3.41754,
+      "pass": true
+    },
+    {
+      "check": "3.4 mi/kWh → km/kWh",
+      "got": 5.4717696,
+      "expected": 5.47177,
+      "pass": true
+    },
+    {
+      "check": "kWh/100km 18 → km/kWh",
+      "got": 5.555555555555555,
+      "expected": 5.55556,
+      "pass": true
+    },
+    {
+      "check": "commute KR daily distance km",
+      "got": 50.0,
+      "expected": 50.0,
+      "pass": true
+    },
+    {
+      "check": "commute KR annual days",
+      "got": 260,
+      "expected": 260.0,
+      "pass": true
+    },
+    {
+      "check": "commute KR daily litres",
+      "got": 4.166666666666667,
+      "expected": 4.1666667,
+      "pass": true
+    },
+    {
+      "check": "commute KR per day",
+      "got": 7000.000000000001,
+      "expected": 7000.0,
+      "pass": true
+    },
+    {
+      "check": "commute KR per week",
+      "got": 35000.00000000001,
+      "expected": 35000.0,
+      "pass": true
+    },
+    {
+      "check": "commute KR per month",
+      "got": 151666.6666666667,
+      "expected": 151666.6667,
+      "pass": true
+    },
+    {
+      "check": "commute KR per year",
+      "got": 1820000.0000000002,
+      "expected": 1820000.0,
+      "pass": true
+    },
+    {
+      "check": "commute KR 5-year",
+      "got": 9100000.000000002,
+      "expected": 9100000.0,
+      "pass": true
+    },
+    {
+      "check": "commute KR per km",
+      "got": 140.00000000000003,
+      "expected": 140.0,
+      "pass": true
+    },
+    {
+      "check": "commute KR monthly fuel",
+      "got": 151666.6666666667,
+      "expected": 151666.6667,
+      "pass": true
+    },
+    {
+      "check": "commute KR CO₂ kg/yr",
+      "got": 2502.5000000000005,
+      "expected": 2502.5,
+      "pass": true
+    },
+    {
+      "check": "commute +tolls per day",
+      "got": 10000.0,
+      "expected": 10000.0,
+      "pass": true
+    },
+    {
+      "check": "commute +tolls per year",
+      "got": 2600000.0,
+      "expected": 2600000.0,
+      "pass": true
+    },
+    {
+      "check": "commute +tolls per month",
+      "got": 216666.66666666666,
+      "expected": 216666.6667,
+      "pass": true
+    },
+    {
+      "check": "commute +tolls extra/month",
+      "got": 65000.0,
+      "expected": 65000.0,
+      "pass": true
+    },
+    {
+      "check": "commute +tolls per km",
+      "got": 200.0,
+      "expected": 200.0,
+      "pass": true
+    },
+    {
+      "check": "commute EV blended rate (80% × 280 + 20% × 420)",
+      "got": 308.0,
+      "expected": 308.0,
+      "pass": true
+    },
+    {
+      "check": "commute EV daily kWh",
+      "got": 9.090909090909092,
+      "expected": 9.090909,
+      "pass": true
+    },
+    {
+      "check": "commute EV per day",
+      "got": 2800.0000000000005,
+      "expected": 2800.0,
+      "pass": true
+    },
+    {
+      "check": "commute EV per month",
+      "got": 60666.66666666668,
+      "expected": 60666.6667,
+      "pass": true
+    },
+    {
+      "check": "commute EV per year",
+      "got": 728000.0000000001,
+      "expected": 728000.0,
+      "pass": true
+    },
+    {
+      "check": "commute EV CO₂ kg/yr",
+      "got": 1063.6363636363637,
+      "expected": 1063.6364,
+      "pass": true
+    },
+    {
+      "check": "commute EV per km",
+      "got": 56.00000000000001,
+      "expected": 56.0,
+      "pass": true
+    },
+    {
+      "check": "commute US daily distance km (30 mi)",
+      "got": 48.28032,
+      "expected": 48.28032,
+      "pass": true
+    },
+    {
+      "check": "commute US daily litres (1 gal)",
+      "got": 3.7854117786355204,
+      "expected": 3.785411784,
+      "pass": true
+    },
+    {
+      "check": "commute US per day $",
+      "got": 3.2199999954367917,
+      "expected": 3.22,
+      "pass": true
+    },
+    {
+      "check": "commute US per year $",
+      "got": 837.1999988135658,
+      "expected": 837.2,
+      "pass": true
+    },
+    {
+      "check": "commute US per month $",
+      "got": 69.76666656779715,
+      "expected": 69.7667,
+      "pass": true
+    },
+    {
+      "check": "commute US per mile $",
+      "got": 0.10733333318122638,
+      "expected": 0.107333,
+      "pass": true
+    },
+    {
+      "check": "commute US CO₂ kg/yr (260 gal)",
+      "got": 2273.518314248494,
+      "expected": 2273.5183174704,
+      "pass": true
+    },
+    {
+      "check": "commute diesel L/100km daily L",
+      "got": 2.0,
+      "expected": 2.0,
+      "pass": true
+    },
+    {
+      "check": "commute diesel daily",
+      "got": 3040.0,
+      "expected": 3040.0,
+      "pass": true
+    },
+    {
+      "check": "commute diesel yearly",
+      "got": 790400.0,
+      "expected": 790400.0,
+      "pass": true
+    },
+    {
+      "check": "commute diesel CO₂ kg/yr",
+      "got": 1393.6000000000001,
+      "expected": 1393.6000000000001,
+      "pass": true
+    },
+    {
+      "check": "commute roundtrip-mode daily equals oneway-mode",
+      "got": 7000.000000000001,
+      "expected": 7000.000000000001,
+      "pass": true
+    },
+    {
+      "check": "unit switch keeps yearly cost",
+      "got": 1820000.0000000002,
+      "expected": 1820000.0000000002,
+      "pass": true
+    },
+    {
+      "check": "compare KR gas annual",
+      "got": 2100000.0,
+      "expected": 2100000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR hybrid annual",
+      "got": 1260000.0,
+      "expected": 1260000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR EV annual",
+      "got": 840000.0000000001,
+      "expected": 840000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR EV rate",
+      "got": 308.0,
+      "expected": 308.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR best",
+      "got": "ev",
+      "expected": "ev",
+      "pass": true
+    },
+    {
+      "check": "compare KR EV saving vs gas",
+      "got": 1260000.0,
+      "expected": 1260000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR 5-yr gas",
+      "got": 10500000.0,
+      "expected": 10500000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR CO₂ gas kg",
+      "got": 2887.5,
+      "expected": 2887.5,
+      "pass": true
+    },
+    {
+      "check": "compare KR CO₂ hybrid kg",
+      "got": 1732.5,
+      "expected": 1732.5,
+      "pass": true
+    },
+    {
+      "check": "compare KR CO₂ EV kg",
+      "got": 1227.2727272727275,
+      "expected": 1227.2727,
+      "pass": true
+    },
+    {
+      "check": "compare KR EV payback status",
+      "got": "ok",
+      "expected": "ok",
+      "pass": true
+    },
+    {
+      "check": "compare KR EV payback years (14M ÷ 1.26M)",
+      "got": 11.11111111111111,
+      "expected": 11.11111111111111,
+      "pass": true
+    },
+    {
+      "check": "compare KR hybrid payback years",
+      "got": 4.166666666666667,
+      "expected": 4.166666666666667,
+      "pass": true
+    },
+    {
+      "check": "compare KR 5-yr total gas",
+      "got": 40500000.0,
+      "expected": 40500000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR 5-yr total hybrid",
+      "got": 39800000.0,
+      "expected": 39800000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR 5-yr total EV",
+      "got": 48200000.0,
+      "expected": 48200000.0,
+      "pass": true
+    },
+    {
+      "check": "compare KR per km gas",
+      "got": 140.0,
+      "expected": 140.0,
+      "pass": true
+    },
+    {
+      "check": "compare US gas gal/yr",
+      "got": 399.99999943314174,
+      "expected": 400.0,
+      "pass": true
+    },
+    {
+      "check": "compare US gas annual $",
+      "got": 1287.9999981747164,
+      "expected": 1288.0,
+      "pass": true
+    },
+    {
+      "check": "compare US hybrid annual $",
+      "got": 822.1276584093935,
+      "expected": 822.1276595744681,
+      "pass": true
+    },
+    {
+      "check": "compare US EV kWh/yr",
+      "got": 3529.4117647058824,
+      "expected": 3529.4117647058824,
+      "pass": true
+    },
+    {
+      "check": "compare US EV rate $/kWh",
+      "got": 0.23200000000000004,
+      "expected": 0.232,
+      "pass": true
+    },
+    {
+      "check": "compare US EV annual $",
+      "got": 818.8235294117649,
+      "expected": 818.8235294117648,
+      "pass": true
+    },
+    {
+      "check": "compare US best",
+      "got": "ev",
+      "expected": "ev",
+      "pass": true
+    },
+    {
+      "check": "compare US EV payback years",
+      "got": 21.31394190839617,
+      "expected": 21.31394182547643,
+      "pass": true
+    },
+    {
+      "check": "compare US hybrid payback years",
+      "got": 6.439532343798755,
+      "expected": 6.439532334673,
+      "pass": true
+    },
+    {
+      "check": "compare US gas per mile $",
+      "got": 0.10733333318122638,
+      "expected": 0.10733333333333334,
+      "pass": true
+    },
+    {
+      "check": "payback FAQ example 14M ÷ 700k",
+      "got": 20.0,
+      "expected": 20.0,
+      "pass": true
+    },
+    {
+      "check": "payback already cheaper (EV price lower)",
+      "got": "already",
+      "expected": "already",
+      "pass": true
+    },
+    {
+      "check": "payback never (EV runs dearer)",
+      "got": "never",
+      "expected": "never",
+      "pass": true
+    },
+    {
+      "check": "payback overtaken (cheaper to buy, dearer to run)",
+      "got": 0.05,
+      "expected": 0.05,
+      "pass": true
+    },
+    {
+      "check": "payback no purchase price",
+      "got": "noprice",
+      "expected": "noprice",
+      "pass": true
+    },
+    {
+      "check": "compare EV higher running cost → never",
+      "got": "never",
+      "expected": "never",
+      "pass": true
+    },
+    {
+      "check": "compare EV higher running cost → best becomes hybrid (gas is not cheapest)",
+      "got": "hyb",
+      "expected": "hyb",
+      "pass": true
+    },
+    {
+      "check": "compare blank purchase → total5 null",
+      "got": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "check": "compare blank purchase → payback noprice",
+      "got": "noprice",
+      "expected": "noprice",
+      "pass": true
+    },
+    {
+      "check": "compare blank purchase → best still EV",
+      "got": "ev",
+      "expected": "ev",
+      "pass": true
+    },
+    {
+      "check": "compare 0% home → public rate",
+      "got": 420.0,
+      "expected": 420.0,
+      "pass": true
+    },
+    {
+      "check": "compare 100% home → home rate",
+      "got": 280.0,
+      "expected": 280.0,
+      "pass": true
+    },
+    {
+      "check": "trip total km",
+      "got": 600.0,
+      "expected": 600.0,
+      "pass": true
+    },
+    {
+      "check": "trip energy L",
+      "got": 50.0,
+      "expected": 50.0,
+      "pass": true
+    },
+    {
+      "check": "trip fuel cost",
+      "got": 84000.0,
+      "expected": 84000.0,
+      "pass": true
+    },
+    {
+      "check": "trip total",
+      "got": 92000.0,
+      "expected": 92000.0,
+      "pass": true
+    },
+    {
+      "check": "trip per person",
+      "got": 23000.0,
+      "expected": 23000.0,
+      "pass": true
+    },
+    {
+      "check": "trip fuel per person",
+      "got": 21000.0,
+      "expected": 21000.0,
+      "pass": true
+    },
+    {
+      "check": "trip per km",
+      "got": 153.33333333333334,
+      "expected": 153.33333333333334,
+      "pass": true
+    },
+    {
+      "check": "trip CO₂ kg",
+      "got": 115.5,
+      "expected": 115.5,
+      "pass": true
+    },
+    {
+      "check": "trip stops (600 km / 700 km range)",
+      "got": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "trip stops 1000/400",
+      "got": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "check": "trip stops exact range",
+      "got": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "trip stops one-way 300/100",
+      "got": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "check": "trip EV kWh",
+      "got": 181.8181818181818,
+      "expected": 181.8182,
+      "pass": true
+    },
+    {
+      "check": "trip EV fuel cost",
+      "got": 76363.63636363637,
+      "expected": 76363.6364,
+      "pass": true
+    },
+    {
+      "check": "trip EV per person",
+      "got": 38181.818181818184,
+      "expected": 38181.8182,
+      "pass": true
+    },
+    {
+      "check": "trip EV stops",
+      "got": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "check": "trip EV CO₂ kg",
+      "got": 81.81818181818181,
+      "expected": 81.8182,
+      "pass": true
+    },
+    {
+      "check": "trip US total km (400 mi)",
+      "got": 643.7376,
+      "expected": 643.7376,
+      "pass": true
+    },
+    {
+      "check": "trip US litres (13.333 gal)",
+      "got": 50.472157048473605,
+      "expected": 50.47215712,
+      "pass": true
+    },
+    {
+      "check": "trip US fuel cost $",
+      "got": 42.93333327249056,
+      "expected": 42.93333333333334,
+      "pass": true
+    },
+    {
+      "check": "trip US total $",
+      "got": 50.93333327249056,
+      "expected": 50.93333333333334,
+      "pass": true
+    },
+    {
+      "check": "trip US per person $",
+      "got": 12.73333331812264,
+      "expected": 12.733333333333334,
+      "pass": true
+    },
+    {
+      "check": "trip US per mile $",
+      "got": 0.1273333331812264,
+      "expected": 0.12733333333333335,
+      "pass": true
+    },
+    {
+      "check": "trip US stops (400/430)",
+      "got": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "trip one-way 300 km energy",
+      "got": 25.0,
+      "expected": 25.0,
+      "pass": true
+    },
+    {
+      "check": "trip 1 person per person == total",
+      "got": 42000.0,
+      "expected": 42000.0,
+      "pass": true
+    },
+    {
+      "check": "fx 1680 ₩/L → $/L",
+      "got": 1.1586206896551725,
+      "expected": 1.15862,
+      "pass": true
+    },
+    {
+      "check": "fx $3.22/gal → ₩/gal",
+      "got": 4669.0,
+      "expected": 4669.0,
+      "pass": true
+    }
+  ]
+}
