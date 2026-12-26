@@ -190,7 +190,7 @@
     cpPerKm: ['Per km', '1km당'],
     cpPerMi: ['Per mile', '1마일당'],
     cpEvRateNote: ['EV effective rate {rate}/kWh — {home}% home ({homeRate}/kWh) + {pub}% public fast ({pubRate}/kWh) · annual distance {dist}', '전기차 평균 충전 단가 {rate}/kWh — 가정충전 {home}% ({homeRate}/kWh) + 공공급속 {pub}% ({pubRate}/kWh) · 연간 주행거리 {dist}'],
-    cpBestLine: ['{name} is cheapest to run: {cost} a year — {save} less than gasoline.', '{name}이(가) 가장 저렴: 연 {cost} — 휘발유차보다 연 {save} 절약.'],
+    cpBestLine: ['{name} is cheapest to run: {cost} a year — {save} less than gasoline.', '{name} 유지비가 가장 낮습니다: 연 {cost} — 휘발유차보다 연 {save} 절약.'],
     cpBestSame: ['Gasoline is cheapest to run at {cost} a year.', '휘발유차가 연 {cost}으로 가장 저렴합니다.'],
     cpPaybackYears: ['{y} years', '{y}년'],
     cpPaybackAlready: ['Cheaper from day one', '처음부터 더 저렴'],
