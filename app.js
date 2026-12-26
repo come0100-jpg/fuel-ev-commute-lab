@@ -309,6 +309,7 @@
     prH1: ['1. Commute cost', '1. 출퇴근 비용'],
     prH2: ['2. Gasoline vs hybrid vs EV', '2. 유류차·하이브리드·전기차 비교'],
     prH3: ['3. Road trip & split', '3. 장거리 유류비·N빵'],
+    prInput: ['Commute input', '출퇴근 조건'],
     prCommuteInput: ['{dist} · {days} days/week · {veh}', '{dist} · 주 {days}일 · {veh}'],
     prEffPrice: ['Efficiency & price', '연비·단가'],
     prMonthEnergy: ['Energy per month', '월 에너지 사용량'],
@@ -420,6 +421,12 @@
     var a = Math.abs(v);
     if (a >= 1000) { return Math.round(v); }
     return Math.round(v * 100) / 100;
+  }
+  function roundPrice(v) {
+    var a = Math.abs(v);
+    if (a >= 1000) { return Math.round(v); }
+    if (a >= 10) { return Math.round(v * 100) / 100; }
+    return Math.round(v * 1000) / 1000;
   }
   function assign(target, over) {
     if (!over) { return target; }
@@ -661,26 +668,26 @@
     setRadio('cm-vehicle', VEH_IDS.indexOf(c.vehicle) !== -1 ? c.vehicle : 'gasoline');
     buildEffOptions($('cm-eff-unit'), EFF_UNITS[c.effUnit] ? c.effUnit : defaultEffUnit(c.vehicle === 'ev'));
     $('cm-eff').value = round2(c.eff);
-    $('cm-price').value = round2(c.price);
-    $('cm-home').value = round2(c.home);
-    $('cm-pub').value = round2(c.pub);
+    $('cm-price').value = roundPrice(c.price);
+    $('cm-home').value = roundPrice(c.home);
+    $('cm-pub').value = roundPrice(c.pub);
     $('cm-share').value = String(c.share);
-    $('cm-extra').value = round2(c.extra);
+    $('cm-extra').value = roundPrice(c.extra);
     toggleCommuteEvFields(c.vehicle === 'ev');
   }
   function writeCompare(c) {
     $('cp-dist').value = round2(c.dist);
     $('cp-gas-eff').value = round2(c.gasEff);
-    $('cp-gas-price').value = round2(c.gasPrice);
-    $('cp-gas-veh').value = c.gasVeh === null || c.gasVeh === undefined ? '' : round2(c.gasVeh);
+    $('cp-gas-price').value = roundPrice(c.gasPrice);
+    $('cp-gas-veh').value = c.gasVeh === null || c.gasVeh === undefined ? '' : roundPrice(c.gasVeh);
     $('cp-hyb-eff').value = round2(c.hybEff);
-    $('cp-hyb-price').value = round2(c.hybPrice);
-    $('cp-hyb-veh').value = c.hybVeh === null || c.hybVeh === undefined ? '' : round2(c.hybVeh);
+    $('cp-hyb-price').value = roundPrice(c.hybPrice);
+    $('cp-hyb-veh').value = c.hybVeh === null || c.hybVeh === undefined ? '' : roundPrice(c.hybVeh);
     $('cp-ev-eff').value = round2(c.evEff);
-    $('cp-ev-home').value = round2(c.evHome);
-    $('cp-ev-pub').value = round2(c.evPub);
+    $('cp-ev-home').value = roundPrice(c.evHome);
+    $('cp-ev-pub').value = roundPrice(c.evPub);
     $('cp-ev-share').value = String(c.evShare);
-    $('cp-ev-veh').value = c.evVeh === null || c.evVeh === undefined ? '' : round2(c.evVeh);
+    $('cp-ev-veh').value = c.evVeh === null || c.evVeh === undefined ? '' : roundPrice(c.evVeh);
   }
   function writeTrip(c) {
     $('tr-dist').value = round2(c.dist);
@@ -688,9 +695,9 @@
     setRadio('tr-vehicle', VEH_IDS.indexOf(c.vehicle) !== -1 ? c.vehicle : 'gasoline');
     buildEffOptions($('tr-eff-unit'), EFF_UNITS[c.effUnit] ? c.effUnit : defaultEffUnit(c.vehicle === 'ev'));
     $('tr-eff').value = round2(c.eff);
-    $('tr-price').value = round2(c.price);
+    $('tr-price').value = roundPrice(c.price);
     $('tr-range').value = round2(c.range);
-    $('tr-extras').value = round2(c.extras);
+    $('tr-extras').value = roundPrice(c.extras);
     $('tr-passengers').value = c.passengers;
   }
 
@@ -1014,7 +1021,7 @@
     h += '<p class="print-meta">' + esc(tpl('prMeta', { date: todayStr(), units: t(state.unit === 'imperial' ? 'unitShortImperial' : 'unitShortMetric'), currency: state.cur.toUpperCase() })) + '</p>';
 
     h += '<h2>' + esc(t('prH1')) + '</h2><table>';
-    h += '<tr><th>' + esc(t('prCommuteInput').split(' · ')[0]) + '</th><td>' + esc(tpl('prCommuteInput', { dist: commuteDistText(cm), days: cm.days, veh: vehLabel(cm.vehicle) })) + '</td></tr>';
+    h += '<tr><th>' + esc(t('prInput')) + '</th><td>' + esc(tpl('prCommuteInput', { dist: commuteDistText(cm), days: cm.days, veh: vehLabel(cm.vehicle) })) + '</td></tr>';
     var effLabel = EFF_UNITS[cm.effUnit] ? EFF_UNITS[cm.effUnit].label : '';
     var priceTxt = cr.isEv
       ? fmtPrice(cr.evRate) + '/kWh (' + cm.share + '% home)'
@@ -1233,13 +1240,13 @@
     withSettings(base, function () {
       var now = new Date().toISOString();
       out.push({
-        id: 'sc-sample-1', name: t('rpExample1Name'), savedAt: now, settings: base, sample: true,
+        id: 'sc-sample-1', nameKey: 'rpExample1Name', name: t('rpExample1Name'), savedAt: now, settings: base, sample: true,
         commute: defaultCommuteFor('gasoline', { days: 5 }),
         compare: defaultCompare(),
         trip: defaultTripFor('gasoline', { passengers: 4, extras: REF[state.cur].tripExtras })
       });
       out.push({
-        id: 'sc-sample-2', name: t('rpExample2Name'), savedAt: now, settings: base, sample: true,
+        id: 'sc-sample-2', nameKey: 'rpExample2Name', name: t('rpExample2Name'), savedAt: now, settings: base, sample: true,
         commute: defaultCommuteFor('ev', { days: 5 }),
         compare: defaultCompare(),
         trip: defaultTripFor('ev', { passengers: 4, extras: REF[state.cur].tripExtras })
@@ -1266,6 +1273,7 @@
       var set = it.settings && typeof it.settings === 'object' ? it.settings : {};
       state.scenarios.push({
         id: String(it.id || ('sc-' + i)),
+        nameKey: (it.nameKey === 'rpExample1Name' || it.nameKey === 'rpExample2Name') ? it.nameKey : null,
         name: String(it.name || t('rpNameDefault').replace('{n}', String(i + 1))),
         savedAt: it.savedAt || new Date().toISOString(),
         settings: {
@@ -1328,7 +1336,7 @@
       var unitLabel = t(sc.settings.unit === 'imperial' ? 'unitShortImperial' : 'unitShortMetric');
       html += '<div class="sc-item" data-sc-id="' + esc(sc.id) + '">'
         + '<div class="sc-item-head"><div class="sc-item-title-wrap">'
-        + '<p class="sc-item-title">' + esc(sc.name) + '</p>'
+        + '<p class="sc-item-title">' + esc(sc.nameKey ? t(sc.nameKey) : sc.name) + '</p>'
         + '<p class="sc-item-when">' + esc(tpl('rpSavedMeta', { date: fmtSavedAt(sc.savedAt), cur: curLabel, unit: unitLabel })) + '</p>'
         + '</div></div>'
         + '<ul class="sc-lines">'
@@ -1351,6 +1359,7 @@
     if (!name) { name = tpl('rpNameDefault', { n: state.scenarios.length + 1 }); }
     var sc = {
       id: 'sc-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      nameKey: null,
       name: name.slice(0, 60),
       savedAt: new Date().toISOString(),
       settings: { unit: state.unit, cur: state.cur, fx: state.fx },
@@ -1390,7 +1399,7 @@
     var samples = sampleScenarios();
     var added = 0;
     for (var i = 0; i < samples.length; i++) {
-      var exists = state.scenarios.some(function (x) { return x.name === samples[i].name; });
+      var exists = state.scenarios.some(function (x) { return (x.nameKey && x.nameKey === samples[i].nameKey) || x.name === samples[i].name; });
       if (!exists) {
         samples[i].id = 'sc-sample-' + Date.now() + '-' + i;
         state.scenarios.push(samples[i]);

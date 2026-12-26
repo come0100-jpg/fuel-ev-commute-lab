@@ -3,12 +3,12 @@
  * the latest deploy; offline visitors still get the cached calculators).
  * External requests (Google Analytics, etc.) pass straight through and are never cached.
  */
-var CACHE_NAME = 'fec-v2';
+var CACHE_NAME = 'fec-v3';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261226b',
-  './app.js?v=20261226b',
+  './style.css?v=20261226c',
+  './app.js?v=20261226c',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
