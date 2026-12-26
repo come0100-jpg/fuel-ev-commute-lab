@@ -3,7 +3,7 @@
 - 라이브: https://come0100-jpg.github.io/fuel-ev-commute-lab/ (HTTP 200, `main` /(root) GitHub Pages)
 - 저장소: https://github.com/come0100-jpg/fuel-ev-commute-lab (공개)
 - 최종 자산 버전: `?v=20261226e`, Service Worker `fec-v5`
-- 커밋: `6815824` 최초 배포 → `a7cdc4f` URL 단위·통화 설정 시 저장 입력값 환산·참고 단가 반올림·설정 저장·로컬 오류 수집기 (`v=20261226b`, `fec-v2`) → `01e8fc8` 인쇄 리포트 라벨 수정·1페이지 인쇄 CSS·EV 충전 요금 입력 세로 배치·환율 입력 폭·금액 3자리 반올림·예시 시나리오 이름 번역 (`v=20261226c`, `fec-v3`) → `c0abf53` 알리 제휴 용품 5종 연결 (`v=20261226d`, `fec-v4`) → `cdb218b` 한국어 최저 유지비 문구 다듬기·임시 390 미리보기 (`v=20261226e`, `fec-v5`) → 문서·증빙 커밋(본 파일, 임시 미리보기 삭제)
+- 커밋: `6815824` 최초 배포 → `a7cdc4f` URL 단위·통화 설정 시 저장 입력값 환산·참고 단가 반올림·설정 저장·로컬 오류 수집기 (`v=20261226b`, `fec-v2`) → `01e8fc8` 인쇄 리포트 라벨 수정·1페이지 인쇄 CSS·EV 충전 요금 입력 세로 배치·환율 입력 폭·금액 3자리 반올림·예시 시나리오 이름 번역 (`v=20261226c`, `fec-v3`) → `c0abf53` 알리 제휴 용품 5종 연결 (`v=20261226d`, `fec-v4`) → `cdb218b` 한국어 최저 유지비 문구 다듬기·임시 390 미리보기 (`v=20261226e`, `fec-v5`) → `dddee12` 문서·증빙·임시 미리보기 삭제
 
 ## 배포 파일 (모두 HTTP 200)
 `index.html` · `style.css` · `app.js` · `manifest.webmanifest` · `sw.js` · `icon-192.png` · `icon-512.png` · `robots.txt` · `sitemap.xml` · `privacy.html` · `terms.html` · `contact.html` · `.nojekyll` (+ `README.md` · `evidence/` · `verify_calculations.py`)
