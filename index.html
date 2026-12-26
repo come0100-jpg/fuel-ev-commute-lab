@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    window.__fecErrors = [];
+    window.addEventListener('error', function (e) { window.__fecErrors.push(String(e.message || e.error || e)); });
+    window.addEventListener('unhandledrejection', function (e) { window.__fecErrors.push('rejection: ' + String(e.reason)); });
+  </script>
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
   <script>
@@ -31,7 +36,7 @@
   <meta name="apple-mobile-web-app-title" content="Fuel &amp; EV Cost Lab">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=20261226a">
+  <link rel="stylesheet" href="style.css?v=20261226b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -657,6 +662,6 @@
     <p style="text-align:center;padding:1rem;">Fuel, EV &amp; Commute Cost Lab needs JavaScript to calculate. Nothing you enter is sent anywhere.</p>
   </noscript>
 
-  <script src="app.js?v=20261226a"></script>
+  <script src="app.js?v=20261226b"></script>
 </body>
 </html>

@@ -437,7 +437,7 @@
   function defaultEffUnit(isEv) { return isEv ? (state.unit === 'imperial' ? 'mikwh' : 'kmkwh') : (state.unit === 'imperial' ? 'mpg' : 'kml'); }
   function refPriceDisplay(vehicle) {
     var p = REF[state.cur].prices[vehicle];
-    return state.unit === 'imperial' ? p * L_PER_GAL : p;
+    return roundInput(state.unit === 'imperial' ? p * L_PER_GAL : p);
   }
   function isEvEffUnit(u) { return u === 'kmkwh' || u === 'mikwh' || u === 'kwh100'; }
 
@@ -1461,31 +1461,67 @@
     updateUnitLabels();
   }
 
+  /* Pure conversions used both by the toggle handlers and by URL settings */
+  function convertCommuteUnit(c, from, to) {
+    if (from === to) { return c; }
+    c.dist = from === 'metric' ? c.dist / KM_PER_MI : c.dist * KM_PER_MI;
+    c.eff = effSwitchValue(c.eff, c.effUnit, from, to);
+    c.effUnit = effUnitSwitch(c.effUnit, from, to);
+    if (c.vehicle !== 'ev') { c.price = from === 'metric' ? c.price * L_PER_GAL : c.price / L_PER_GAL; }
+    return c;
+  }
+  function convertCompareUnit(c, from, to) {
+    if (from === to) { return c; }
+    c.dist = from === 'metric' ? c.dist / KM_PER_MI : c.dist * KM_PER_MI;
+    if (from === 'metric') {
+      c.gasEff *= KML_PER_MPG; c.hybEff *= KML_PER_MPG; c.evEff /= KM_PER_MI;
+      c.gasPrice *= L_PER_GAL; c.hybPrice *= L_PER_GAL;
+    } else {
+      c.gasEff /= KML_PER_MPG; c.hybEff /= KML_PER_MPG; c.evEff *= KM_PER_MI;
+      c.gasPrice /= L_PER_GAL; c.hybPrice /= L_PER_GAL;
+    }
+    return c;
+  }
+  function convertTripUnit(c, from, to) {
+    if (from === to) { return c; }
+    c.dist = from === 'metric' ? c.dist / KM_PER_MI : c.dist * KM_PER_MI;
+    c.range = from === 'metric' ? c.range / KM_PER_MI : c.range * KM_PER_MI;
+    c.eff = effSwitchValue(c.eff, c.effUnit, from, to);
+    c.effUnit = effUnitSwitch(c.effUnit, from, to);
+    if (c.vehicle !== 'ev') { c.price = from === 'metric' ? c.price * L_PER_GAL : c.price / L_PER_GAL; }
+    return c;
+  }
+  function moneyFactor(fromCur, toCur, fx) {
+    if (fromCur === toCur) { return 1; }
+    var rate = fx > 0 ? fx : 1450;
+    return (fromCur === 'krw' && toCur === 'usd') ? 1 / rate : rate;
+  }
+  function convertCommuteMoney(c, f) {
+    if (f === 1) { return c; }
+    c.price *= f; c.home *= f; c.pub *= f; c.extra *= f;
+    return c;
+  }
+  function convertCompareMoney(c, f) {
+    if (f === 1) { return c; }
+    c.gasPrice *= f; c.hybPrice *= f; c.evHome *= f; c.evPub *= f;
+    if (c.gasVeh !== null && c.gasVeh !== undefined) { c.gasVeh *= f; }
+    if (c.hybVeh !== null && c.hybVeh !== undefined) { c.hybVeh *= f; }
+    if (c.evVeh !== null && c.evVeh !== undefined) { c.evVeh *= f; }
+    return c;
+  }
+  function convertTripMoney(c, f) {
+    if (f === 1) { return c; }
+    c.price *= f; c.extras *= f;
+    return c;
+  }
+
   function handleUnitChange(newUnit) {
     if (newUnit !== 'metric' && newUnit !== 'imperial') { newUnit = 'metric'; }
     if (newUnit === state.unit) { return; }
     var from = state.unit;
-    var cm = readCommute(), cp = readCompare(), tr = readTrip();
-    /* commute */
-    cm.dist = from === 'metric' ? cm.dist / KM_PER_MI : cm.dist * KM_PER_MI;
-    cm.eff = effSwitchValue(cm.eff, cm.effUnit, from, newUnit);
-    cm.effUnit = effUnitSwitch(cm.effUnit, from, newUnit);
-    if (cm.vehicle !== 'ev') { cm.price = from === 'metric' ? cm.price * L_PER_GAL : cm.price / L_PER_GAL; }
-    /* compare */
-    cp.dist = from === 'metric' ? cp.dist / KM_PER_MI : cp.dist * KM_PER_MI;
-    if (from === 'metric') {
-      cp.gasEff *= KML_PER_MPG; cp.hybEff *= KML_PER_MPG; cp.evEff /= KM_PER_MI;
-      cp.gasPrice *= L_PER_GAL; cp.hybPrice *= L_PER_GAL;
-    } else {
-      cp.gasEff /= KML_PER_MPG; cp.hybEff /= KML_PER_MPG; cp.evEff *= KM_PER_MI;
-      cp.gasPrice /= L_PER_GAL; cp.hybPrice /= L_PER_GAL;
-    }
-    /* trip */
-    tr.dist = from === 'metric' ? tr.dist / KM_PER_MI : tr.dist * KM_PER_MI;
-    tr.range = from === 'metric' ? tr.range / KM_PER_MI : tr.range * KM_PER_MI;
-    tr.eff = effSwitchValue(tr.eff, tr.effUnit, from, newUnit);
-    tr.effUnit = effUnitSwitch(tr.effUnit, from, newUnit);
-    if (tr.vehicle !== 'ev') { tr.price = from === 'metric' ? tr.price * L_PER_GAL : tr.price / L_PER_GAL; }
+    var cm = convertCommuteUnit(readCommute(), from, newUnit);
+    var cp = convertCompareUnit(readCompare(), from, newUnit);
+    var tr = convertTripUnit(readTrip(), from, newUnit);
 
     state.unit = newUnit;
     syncSettingInputs();
@@ -1501,17 +1537,10 @@
     if (newCur !== 'krw' && newCur !== 'usd') { newCur = 'krw'; }
     if (newCur === state.cur) { return; }
     var fx = state.fx > 0 ? state.fx : 1450;
-    var toUsd = newCur === 'usd';
-    function f(v) { return toUsd ? v / fx : v * fx; }
-    var cm = readCommute();
-    cm.price = f(cm.price); cm.home = f(cm.home); cm.pub = f(cm.pub); cm.extra = f(cm.extra);
-    var cp = readCompare();
-    cp.gasPrice = f(cp.gasPrice); cp.hybPrice = f(cp.hybPrice); cp.evHome = f(cp.evHome); cp.evPub = f(cp.evPub);
-    if (cp.gasVeh !== null) { cp.gasVeh = f(cp.gasVeh); }
-    if (cp.hybVeh !== null) { cp.hybVeh = f(cp.hybVeh); }
-    if (cp.evVeh !== null) { cp.evVeh = f(cp.evVeh); }
-    var tr = readTrip();
-    tr.price = f(tr.price); tr.extras = f(tr.extras);
+    var f = moneyFactor(state.cur, newCur, fx);
+    var cm = convertCommuteMoney(readCommute(), f);
+    var cp = convertCompareMoney(readCompare(), f);
+    var tr = convertTripMoney(readTrip(), f);
 
     state.cur = newCur;
     syncSettingInputs();
@@ -1647,15 +1676,6 @@
    * 12. URL parameters (deep links / reproducible views)
    * ===================================================================== */
 
-  function applyUrlSettings(sp) {
-    if (!sp) { return; }
-    var u = sp.get('unit');
-    if (u === 'metric' || u === 'imperial') { state.unit = u; }
-    var c = sp.get('cur');
-    if (c === 'krw' || c === 'usd') { state.cur = c; }
-    var fx = parseFloat(sp.get('fx'));
-    if (isFinite(fx) && fx > 0) { state.fx = fx; }
-  }
 
   function applyUrlInputs(sp) {
     if (!sp) { return; }
@@ -1932,27 +1952,49 @@
 
     /* settings: stored > language-based defaults */
     var st = readStore(STORE_SETTINGS);
+    var baseUnit, baseCur, baseFx;
     if (st && (st.unit === 'metric' || st.unit === 'imperial') && (st.cur === 'krw' || st.cur === 'usd')) {
-      state.unit = st.unit;
-      state.cur = st.cur;
-      state.fx = isFinite(st.fx) && st.fx > 0 ? st.fx : 1450;
+      baseUnit = st.unit;
+      baseCur = st.cur;
+      baseFx = isFinite(st.fx) && st.fx > 0 ? st.fx : 1450;
     } else {
-      state.unit = lang === 'ko' ? 'metric' : 'imperial';
-      state.cur = lang === 'ko' ? 'krw' : 'usd';
-      state.fx = 1450;
+      baseUnit = lang === 'ko' ? 'metric' : 'imperial';
+      baseCur = lang === 'ko' ? 'krw' : 'usd';
+      baseFx = 1450;
     }
     var sp = null;
     try { sp = new URLSearchParams(location.search); } catch (e4) { sp = null; }
-    applyUrlSettings(sp);
-    syncSettingInputs();
+    /* URL settings (?unit=, ?cur=, ?fx=) are applied by converting the stored inputs, the same way as the toggles */
+    var urlUnit = sp ? sp.get('unit') : null;
+    var urlCur = sp ? sp.get('cur') : null;
+    var urlFx = sp ? parseFloat(sp.get('fx')) : NaN;
+    var finalUnit = (urlUnit === 'metric' || urlUnit === 'imperial') ? urlUnit : baseUnit;
+    var finalCur = (urlCur === 'krw' || urlCur === 'usd') ? urlCur : baseCur;
+    var finalFx = (isFinite(urlFx) && urlFx > 0) ? urlFx : baseFx;
 
-    /* inputs: stored > reference defaults */
+    state.unit = baseUnit; state.cur = baseCur; state.fx = baseFx;
+    /* inputs: stored > reference defaults (read in the stored settings) */
     var scm = readStore(STORE_COMMUTE);
     var scp = readStore(STORE_COMPARE);
     var str = readStore(STORE_TRIP);
-    writeCommute(scm ? normalizeCommute(scm) : defaultCommuteFor('gasoline'));
-    writeCompare(scp ? normalizeCompare(scp) : defaultCompare());
-    writeTrip(str ? normalizeTrip(str) : defaultTripFor('gasoline'));
+    var cmObj = scm ? normalizeCommute(scm) : defaultCommuteFor('gasoline');
+    var cpObj = scp ? normalizeCompare(scp) : defaultCompare();
+    var trObj = str ? normalizeTrip(str) : defaultTripFor('gasoline');
+    if (finalUnit !== baseUnit) {
+      cmObj = convertCommuteUnit(cmObj, baseUnit, finalUnit);
+      cpObj = convertCompareUnit(cpObj, baseUnit, finalUnit);
+      trObj = convertTripUnit(trObj, baseUnit, finalUnit);
+    }
+    var mf = moneyFactor(baseCur, finalCur, finalFx);
+    cmObj = convertCommuteMoney(cmObj, mf);
+    cpObj = convertCompareMoney(cpObj, mf);
+    trObj = convertTripMoney(trObj, mf);
+
+    state.unit = finalUnit; state.cur = finalCur; state.fx = finalFx;
+    syncSettingInputs();
+    writeCommute(cmObj);
+    writeCompare(cpObj);
+    writeTrip(trObj);
 
     /* URL overrides for inputs */
     applyUrlInputs(sp);
@@ -1962,6 +2004,7 @@
 
     bindEvents();
     state.initialized = true;
+    saveSettings();
     applyLang(state.lang);
 
     var y = $('year'); if (y) { y.textContent = String(new Date().getFullYear()); }
